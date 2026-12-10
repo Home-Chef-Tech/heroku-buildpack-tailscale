@@ -37,7 +37,8 @@ Other ENV vars that can be set:
 If you're using an OAuth token, be sure to consult [the scopes documentation](https://tailscale.com/kb/1215/oauth-clients#scopes) and descriptions to determine what are the most appropriate scopes for your use case. For most use cases, you will _at least_ need the `devices` scope in order for your heroku dynos to register themselves as devices and read the list of other devices on your tailnet.
 
 On dyno startup, if `DISABLE_TAILSCALE` is unset or equals `false`,
-this buildpack starts `tailscaled` in
+this buildpack logs the version of `tailscaled` bundled in the deployed slug
+and starts it in
 `userspace-networking` mode, which sets up a SOCKS5 proxy as well as an
 outbound-http-proxy-listener on localhost:1055. This address is set in
 the `ALL_PROXY`, `HTTP_PROXY` and `http_proxy` environment variables,
