@@ -21,7 +21,8 @@ else
     rm "$PIDFILE"
   fi
 
-  echo "Starting tailscaled" | prefix
+  tailscaled_version=$(/app/bin/tailscaled --version)
+  echo "Starting tailscaled ${tailscaled_version%%$'\n'*}" | prefix
   /app/bin/tailscaled \
     --tun=userspace-networking \
     --socks5-server=localhost:"$TAILSCALE_PROXY_PORT" \
